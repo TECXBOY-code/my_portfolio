@@ -1,7 +1,7 @@
 // GitHub API utility to fetch user data and repositories
 // This file handles all GitHub API calls for the portfolio
 
-const GITHUB_USERNAME = "lilhop36"
+const GITHUB_USERNAME = "TECXBOY"
 const GITHUB_API_BASE = "https://api.github.com"
 
 // Interface for GitHub repository data
