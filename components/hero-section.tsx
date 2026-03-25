@@ -33,7 +33,7 @@ export function HeroSection() {
                 View Projects
               </a>
               <a
-                href="https://github.com/mohamedlaminkoroma"
+                href="https://github.com/tecxboy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-8 py-3 border border-border rounded-lg hover:border-accent transition-colors font-semibold inline-flex items-center gap-2"
