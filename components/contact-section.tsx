@@ -1,9 +1,8 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
-import { Mail, Github, Linkedin, Send } from "lucide-react"
+import { Mail, Phone, MapPin, Send } from "lucide-react"
 
 export function ContactSection() {
   const [formData, setFormData] = useState({
@@ -14,7 +13,6 @@ export function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle")
 
-  // Handle form input changes
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
     setFormData((prev) => ({
@@ -23,23 +21,15 @@ export function ContactSection() {
     }))
   }
 
-  // Handle form submission
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setIsSubmitting(true)
 
     try {
-      // Replace with your actual form submission endpoint
-      // Example: await fetch('/api/contact', { method: 'POST', body: JSON.stringify(formData) })
       console.log("Form submitted:", formData)
-
-      // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 1000))
-
       setSubmitStatus("success")
       setFormData({ name: "", email: "", message: "" })
-
-      // Reset status after 3 seconds
       setTimeout(() => setSubmitStatus("idle"), 3000)
     } catch (error) {
       console.error("Error submitting form:", error)
@@ -54,41 +44,39 @@ export function ContactSection() {
     <section id="contact" className="py-20 px-4">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-6">Let's Connect</h2>
+          <h2 className="text-4xl font-bold mb-6">Get In Touch</h2>
           <p className="text-xl text-muted-foreground">
-            I'm always interested in hearing about new projects and opportunities. Feel free to reach out!
+            I&apos;m always open to new opportunities and collaborations.
           </p>
         </div>
 
-        {/* Social Links */}
-        <div className="flex gap-6 justify-center mb-12 flex-wrap">
+        {/* Contact Info Cards */}
+        <div className="grid md:grid-cols-3 gap-6 mb-12">
           <a
-            href="mailto:abdigaboma@gmail.com"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-background rounded-lg hover:bg-accent/90 transition-colors font-medium"
+            href="mailto:koromamohamedlamin728@gmail.com"
+            className="p-6 bg-card border border-border rounded-lg hover:border-accent transition-colors text-center group"
           >
-            <Mail size={20} /> Email Me
+            <Mail className="w-8 h-8 text-accent mx-auto mb-3 group-hover:scale-110 transition-transform" />
+            <p className="font-medium mb-1">Email</p>
+            <p className="text-sm text-muted-foreground break-all">koromamohamedlamin728@gmail.com</p>
           </a>
           <a
-            href="https://github.com/lilhop36"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 border border-border rounded-lg hover:border-accent hover:text-accent transition-colors font-medium"
+            href="tel:+23231733099"
+            className="p-6 bg-card border border-border rounded-lg hover:border-accent transition-colors text-center group"
           >
-            <Github size={20} /> GitHub
+            <Phone className="w-8 h-8 text-accent mx-auto mb-3 group-hover:scale-110 transition-transform" />
+            <p className="font-medium mb-1">Phone</p>
+            <p className="text-sm text-muted-foreground">+232 31 733 099</p>
           </a>
-          <a
-            href="https://linkedin.com/in/abdi"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 border border-border rounded-lg hover:border-accent hover:text-accent transition-colors font-medium"
-          >
-            <Linkedin size={20} /> LinkedIn
-          </a>
+          <div className="p-6 bg-card border border-border rounded-lg text-center">
+            <MapPin className="w-8 h-8 text-accent mx-auto mb-3" />
+            <p className="font-medium mb-1">Location</p>
+            <p className="text-sm text-muted-foreground">Lumley Rd, Freetown, Sierra Leone</p>
+          </div>
         </div>
 
         {/* Contact Form */}
         <form onSubmit={handleSubmit} className="max-w-2xl mx-auto space-y-6">
-          {/* Name Input */}
           <div>
             <label htmlFor="name" className="block text-sm font-medium mb-2">
               Your Name
@@ -105,7 +93,6 @@ export function ContactSection() {
             />
           </div>
 
-          {/* Email Input */}
           <div>
             <label htmlFor="email" className="block text-sm font-medium mb-2">
               Your Email
@@ -122,7 +109,6 @@ export function ContactSection() {
             />
           </div>
 
-          {/* Message Textarea */}
           <div>
             <label htmlFor="message" className="block text-sm font-medium mb-2">
               Your Message
@@ -139,7 +125,6 @@ export function ContactSection() {
             />
           </div>
 
-          {/* Submit Button */}
           <button
             type="submit"
             disabled={isSubmitting}
@@ -157,15 +142,14 @@ export function ContactSection() {
             )}
           </button>
 
-          {/* Status Messages */}
           {submitStatus === "success" && (
             <div className="p-4 bg-green-500/10 border border-green-500/30 rounded-lg text-green-600 text-center">
-              ✓ Message sent successfully! I'll get back to you soon.
+              Message sent successfully! I&apos;ll get back to you soon.
             </div>
           )}
           {submitStatus === "error" && (
             <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-lg text-red-600 text-center">
-              ✗ Error sending message. Please try again or email me directly.
+              Error sending message. Please try again or email me directly.
             </div>
           )}
         </form>

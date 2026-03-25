@@ -18,13 +18,11 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
     setMounted(true)
   }, [])
 
-  // Navigation items for easy customization
-  const navItems = ["home", "projects", "about", "contact"]
+  const navItems = ["home", "projects", "about", "education", "contact"]
 
   const handleNavClick = (item: string) => {
     onSectionChange(item)
     setIsMenuOpen(false)
-    // Smooth scroll to section
     const element = document.getElementById(item)
     element?.scrollIntoView({ behavior: "smooth" })
   }
@@ -42,7 +40,7 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
             onClick={() => handleNavClick("home")}
             className="text-xl font-bold text-accent hover:opacity-80 transition-opacity"
           >
-            Abdi Garoma
+            Mohamed L. Koroma
           </button>
 
           {/* Desktop Navigation Menu */}

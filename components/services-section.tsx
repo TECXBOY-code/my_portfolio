@@ -1,23 +1,18 @@
-// Services/What I Do section showcasing main areas of expertise
+// Skills section showcasing main areas of expertise
 
-import { Smartphone, Globe, Zap } from "lucide-react"
+import { Code, Cpu, Wrench, Lightbulb, Users, Zap } from "lucide-react"
 
 export function ServicesSection() {
-  const services = [
+  const skills = [
     {
-      icon: Smartphone,
-      title: "Mobile Development",
-      description: "Building native and cross-platform mobile apps with React Native and Flutter",
+      icon: Code,
+      title: "Engineering",
+      items: ["Flutter", "Debugging", "System Tools"],
     },
     {
-      icon: Globe,
-      title: "Web Development",
-      description: "Creating modern web applications with Next.js, React, and TypeScript",
-    },
-    {
-      icon: Zap,
-      title: "Full-Stack Solutions",
-      description: "End-to-end development from backend APIs to frontend interfaces",
+      icon: Lightbulb,
+      title: "Systems Thinking",
+      items: ["Problem Solving", "Automation", "Optimization"],
     },
   ]
 
@@ -26,20 +21,27 @@ export function ServicesSection() {
       <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl font-bold mb-4 text-center">What I Do</h2>
         <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-          I offer comprehensive development services across mobile and web platforms
+          Building practical solutions with a focus on performance and simplicity
         </p>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          {services.map((service, index) => {
-            const Icon = service.icon
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          {skills.map((skill, index) => {
+            const Icon = skill.icon
             return (
               <div
                 key={index}
                 className="p-8 bg-background rounded-lg border border-border hover:border-accent transition-colors"
               >
                 <Icon className="w-12 h-12 text-accent mb-4" />
-                <h3 className="text-xl font-bold mb-3">{service.title}</h3>
-                <p className="text-muted-foreground">{service.description}</p>
+                <h3 className="text-xl font-bold mb-4">{skill.title}</h3>
+                <ul className="space-y-2">
+                  {skill.items.map((item, i) => (
+                    <li key={i} className="text-muted-foreground flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 bg-accent rounded-full" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             )
           })}

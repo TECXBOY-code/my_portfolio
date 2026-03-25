@@ -1,7 +1,7 @@
 // Hero section with name, profession, and call-to-action buttons
-// Customize the name, title, and bio with your own information
 
 import Image from "next/image"
+import { Github, MapPin } from "lucide-react"
 
 export function HeroSection() {
   return (
@@ -10,25 +10,18 @@ export function HeroSection() {
         <div className="grid md:grid-cols-2 gap-12 items-center">
           {/* Left side - Text content */}
           <div>
-            <p className="text-accent font-semibold mb-2">Hi, I'm Abdi Garoma</p>
+            <p className="text-accent font-semibold mb-2">Hi, I&apos;m Mohamed Lamin Koroma</p>
             <h1 className="text-5xl md:text-6xl font-bold mb-6 text-balance">
-              Software Engineer | Architect of Innovative Digital Solutions
+              Software Engineer &amp; Systems Builder
             </h1>
             <p className="text-lg text-muted-foreground mb-8 text-balance">
-              I specialize in building high-quality mobile and web applications using modern technologies. From React
-              Native to Next.js, I bring ideas to life with clean code and intuitive design.
+              I build practical systems — from automation tools to cross-platform applications — focused on performance, simplicity, and real-world use.
             </p>
 
-            {/* Location and stats */}
-            <div className="flex gap-6 mb-8 flex-wrap">
-              <div>
-                <p className="text-muted-foreground text-sm">Location</p>
-                <p className="font-semibold">Addis Ababa, Ethiopia</p>
-              </div>
-              <div>
-                <p className="text-muted-foreground text-sm">Repositories</p>
-                <p className="font-semibold">13 repositories</p>
-              </div>
+            {/* Location */}
+            <div className="flex items-center gap-2 mb-8 text-muted-foreground">
+              <MapPin size={18} className="text-accent" />
+              <span>Freetown, Sierra Leone</span>
             </div>
 
             {/* Call-to-Action Buttons */}
@@ -37,25 +30,28 @@ export function HeroSection() {
                 href="#projects"
                 className="px-8 py-3 bg-accent text-background rounded-lg hover:bg-accent/90 transition-colors font-semibold"
               >
-                View My Work
+                View Projects
               </a>
               <a
-                href="#contact"
-                className="px-8 py-3 border border-border rounded-lg hover:border-accent transition-colors font-semibold"
+                href="https://github.com/mohamedlaminkoroma"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-8 py-3 border border-border rounded-lg hover:border-accent transition-colors font-semibold inline-flex items-center gap-2"
               >
-                Get In Touch
+                <Github size={20} />
+                GitHub
               </a>
             </div>
           </div>
 
           {/* Right side - Profile image */}
           <div className="flex justify-center">
-            <div className="w-64 h-64 rounded-lg overflow-hidden shadow-xl border border-border">
+            <div className="w-72 h-72 rounded-lg overflow-hidden shadow-xl border border-border">
               <Image
-                src="/abdi-profile.jpg"
-                alt="Abdi Garoma"
-                width={256}
-                height={256}
+                src="/mohamed-profile.jpg"
+                alt="Mohamed Lamin Koroma"
+                width={288}
+                height={288}
                 className="w-full h-full object-cover"
                 priority
               />

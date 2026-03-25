@@ -9,8 +9,8 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: "Abdi - Software Engineer",
-  description: "Full-stack developer from Ethiopia showcasing projects and experience",
+  title: "Mohamed Lamin Koroma - Aspiring Software Engineer",
+  description: "Software Engineering student from Freetown, Sierra Leone. Building practical systems with a focus on automation, mobile apps, and system-level tools.",
   generator: "v0.app",
 }
 
