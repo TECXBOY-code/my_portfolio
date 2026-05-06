@@ -77,7 +77,7 @@ export function ProjectsSection() {
         {/* View All Projects Link */}
         <div className="mt-12 text-center">
           <a
-            href="https://github.com/mohamedlaminkoroma"
+            href="https://github.com/TECXBOY"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent/90 text-background rounded-lg transition-all hover:gap-3 font-medium"

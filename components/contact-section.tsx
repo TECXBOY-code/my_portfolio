@@ -26,8 +26,18 @@ export function ContactSection() {
     setIsSubmitting(true)
 
     try {
-      console.log("Form submitted:", formData)
-      await new Promise((resolve) => setTimeout(resolve, 1000))
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      })
+
+      if (!response.ok) {
+        throw new Error("Failed to send message")
+      }
+
       setSubmitStatus("success")
       setFormData({ name: "", email: "", message: "" })
       setTimeout(() => setSubmitStatus("idle"), 3000)
