@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server"
+import { Resend } from "resend"
+
+const resend = new Resend(process.env.RESEND_API_KEY)
 
 export async function POST(request: Request) {
   try {
@@ -21,27 +24,33 @@ export async function POST(request: Request) {
       )
     }
 
-    // For now, we'll store the message and log it
-    // In production, you'd integrate with an email service like Resend, SendGrid, or store in a database
-    console.log("New contact form submission:", {
-      name,
-      email,
-      message,
-      timestamp: new Date().toISOString(),
+    // Send email using Resend
+    const { data, error } = await resend.emails.send({
+      from: "Portfolio Contact <onboarding@resend.dev>",
+      to: "koromamohamedlamin728@gmail.com",
+      replyTo: email,
+      subject: `New Portfolio Message from ${name}`,
+      html: `
+        <h2>New Contact Form Submission</h2>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Message:</strong></p>
+        <p>${message.replace(/\n/g, "<br>")}</p>
+        <hr>
+        <p style="color: #666; font-size: 12px;">This message was sent from your portfolio contact form.</p>
+      `,
     })
 
-    // You can add email sending here using Resend or similar service
-    // Example with Resend (would need RESEND_API_KEY env var):
-    // const resend = new Resend(process.env.RESEND_API_KEY)
-    // await resend.emails.send({
-    //   from: 'portfolio@yourdomain.com',
-    //   to: 'koromamohamedlamin728@gmail.com',
-    //   subject: `New Contact from ${name}`,
-    //   text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`,
-    // })
+    if (error) {
+      console.error("Resend error:", error)
+      return NextResponse.json(
+        { error: "Failed to send email" },
+        { status: 500 }
+      )
+    }
 
     return NextResponse.json(
-      { success: true, message: "Message received successfully" },
+      { success: true, message: "Message sent successfully", id: data?.id },
       { status: 200 }
     )
   } catch (error) {
