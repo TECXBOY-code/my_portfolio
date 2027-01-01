@@ -9,9 +9,27 @@ const geist = Geist({ subsets: ["latin"], variable: "--font-sans" })
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 export const metadata: Metadata = {
-  title: "Mohamed Lamin Koroma - Aspiring Software Engineer",
-  description: "Software Engineering student from Freetown, Sierra Leone. Building practical systems with a focus on automation, mobile apps, and system-level tools.",
-  generator: "v0.app",
+  metadataBase: new URL("https://mohamedlaminkoroma.vercel.app"),
+  title: "Mohamed Lamin Koroma | Software Engineer & Systems Builder",
+  description:
+    "Software engineering student in Freetown, Sierra Leone, building practical systems for education, infrastructure and everyday problems.",
+  openGraph: {
+    title: "Mohamed Lamin Koroma | Software Engineer & Systems Builder",
+    description:
+      "Software engineering student in Freetown, Sierra Leone, building practical systems for education, infrastructure and everyday problems.",
+    url: "https://mohamedlaminkoroma.vercel.app",
+    siteName: "Mohamed Lamin Koroma",
+    images: [
+      {
+        url: "/mohamed-profile-2027.JPG",
+        width: 3829,
+        height: 3829,
+        alt: "Mohamed Lamin Koroma",
+      },
+    ],
+    locale: "en_SL",
+    type: "website",
+  },
 }
 
 export default function RootLayout({

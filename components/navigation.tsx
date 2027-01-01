@@ -1,102 +1,70 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { Menu, X, Sun, Moon } from "lucide-react"
+import { useState } from "react"
+import { Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "@/lib/theme-provider"
 
-interface NavigationProps {
-  activeSection: string
-  onSectionChange: (section: string) => void
-}
+const navItems = [
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "Skills", href: "#skills" },
+  { label: "Leadership", href: "#leadership" },
+  { label: "Contact", href: "#contact" },
+]
 
-export function Navigation({ activeSection, onSectionChange }: NavigationProps) {
+export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
   const { theme, toggleTheme } = useTheme()
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  const navItems = ["home", "projects", "about", "education", "contact"]
-
-  const handleNavClick = (item: string) => {
-    onSectionChange(item)
-    setIsMenuOpen(false)
-    const element = document.getElementById(item)
-    element?.scrollIntoView({ behavior: "smooth" })
-  }
-
-  if (!mounted) {
-    return null
-  }
-
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo/Brand */}
+    <header className="site-header">
+      <nav className="site-nav container" aria-label="Main navigation">
+        <a className="brand" href="#home" onClick={() => setIsMenuOpen(false)}>
+          Mohamed Lamin Koroma <span>Tec</span>
+        </a>
+        <div className="desktop-nav">
+          {navItems.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
           <button
-            onClick={() => handleNavClick("home")}
-            className="text-xl font-bold text-accent hover:opacity-80 transition-opacity"
+            className="icon-button"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
           >
-            Mohamed L. Koroma
+            {theme === "light" ? <Moon size={19} aria-hidden="true" /> : <Sun size={19} aria-hidden="true" />}
           </button>
-
-          {/* Desktop Navigation Menu */}
-          <div className="hidden md:flex gap-8 items-center">
-            {navItems.map((item) => (
-              <button
-                key={item}
-                onClick={() => handleNavClick(item)}
-                className={`capitalize transition-colors font-medium ${
-                  activeSection === item ? "text-accent" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg hover:bg-secondary transition-colors"
-              aria-label="Toggle theme"
-            >
-              {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
-            </button>
-          </div>
-
-          {/* Mobile Menu Button and Theme Toggle */}
-          <div className="md:hidden flex items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-lg hover:bg-secondary transition-colors"
-              aria-label="Toggle theme"
-            >
-              {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
-            </button>
-            <button className="p-2" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Toggle menu">
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
         </div>
-
-        {/* Mobile Navigation Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden pb-4 flex flex-col gap-3 border-t border-border pt-4">
-            {navItems.map((item) => (
-              <button
-                key={item}
-                onClick={() => handleNavClick(item)}
-                className={`capitalize text-left px-2 py-2 rounded transition-colors ${
-                  activeSection === item ? "text-accent bg-accent/10" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="mobile-nav-controls">
+          <button
+            className="icon-button"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+          >
+            {theme === "light" ? <Moon size={19} aria-hidden="true" /> : <Sun size={19} aria-hidden="true" />}
+          </button>
+          <button
+            className="icon-button"
+            type="button"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {isMenuOpen ? <X size={21} aria-hidden="true" /> : <Menu size={21} aria-hidden="true" />}
+          </button>
+        </div>
+      </nav>
+      <div className="mobile-nav container" id="mobile-navigation" hidden={!isMenuOpen}>
+        {navItems.map((item) => (
+          <a key={item.href} href={item.href} onClick={() => setIsMenuOpen(false)}>
+            {item.label}
+          </a>
+        ))}
       </div>
-    </nav>
+    </header>
   )
 }
