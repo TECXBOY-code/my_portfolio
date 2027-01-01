@@ -1,92 +1,81 @@
-// Projects section showcasing your work
-
-"use client"
-
-import { Github, ExternalLink } from "lucide-react"
+import { featuredProjects, otherProjects } from "@/lib/projects"
 
 export function ProjectsSection() {
-  const projects = [
-    {
-      title: "Cross-Platform File Sharing System",
-      description: "Works across iOS, Android, Windows. No accounts required. Privacy-first architecture.",
-      tags: ["Flutter", "Cross-Platform", "File Sharing"],
-      featured: true,
-    },
-    {
-      title: "Automation Tools",
-      description: "Building practical automation scripts and tools for everyday tasks and workflows.",
-      tags: ["Python", "Automation", "Scripts"],
-    },
-    {
-      title: "Mobile Applications",
-      description: "Cross-platform mobile apps focused on user experience and performance.",
-      tags: ["Flutter", "Mobile", "UI/UX"],
-    },
-    {
-      title: "System-Level Tools",
-      description: "Low-level system tools and utilities for optimization and troubleshooting.",
-      tags: ["System Tools", "Debugging", "Optimization"],
-    },
-  ]
-
   return (
-    <section id="projects" className="py-20 px-4">
-      <div className="max-w-6xl mx-auto">
-        {/* Section Header */}
-        <div className="mb-12">
-          <h2 className="text-4xl font-bold mb-4">Featured Projects</h2>
-          <p className="text-muted-foreground text-lg">Practical systems built with performance and simplicity in mind</p>
-        </div>
-
-        {/* Featured Project */}
-        {projects.filter(p => p.featured).map((project, index) => (
-          <div key={index} className="mb-12 p-8 bg-card border-2 border-accent rounded-lg">
-            <span className="text-accent text-sm font-medium mb-2 block">Featured Project</span>
-            <h3 className="text-2xl font-bold mb-3">{project.title}</h3>
-            <p className="text-muted-foreground mb-4">{project.description}</p>
-            <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag, i) => (
-                <span key={i} className="px-3 py-1 bg-accent/10 text-accent text-sm rounded-full">
-                  {tag}
-                </span>
-              ))}
-            </div>
+    <>
+      <section className="section" id="projects" aria-labelledby="projects-title">
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow">Selected work</p>
+            <h2 className="section-title" id="projects-title">Featured Projects</h2>
           </div>
-        ))}
-
-        {/* Project Grid */}
-        <div className="grid md:grid-cols-3 gap-6">
-          {projects.filter(p => !p.featured).map((project, index) => (
-            <div
-              key={index}
-              className="p-6 bg-card border border-border rounded-lg hover:border-accent transition-colors"
-            >
-              <h3 className="text-xl font-bold mb-3">{project.title}</h3>
-              <p className="text-muted-foreground mb-4 text-sm">{project.description}</p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag, i) => (
-                  <span key={i} className="px-2 py-1 bg-background border border-border text-xs rounded">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
+          <div className="featured-grid">
+            {featuredProjects.map((project) => (
+              <article className="project-card featured-card" key={project.name}>
+                <div className="project-card-heading">
+                  <h3>{project.name}</h3>
+                  <span className="status-label">{project.status}</span>
+                </div>
+                {project.problem && (
+                  <div className="project-detail">
+                    <h4>Problem</h4>
+                    <p>{project.problem}</p>
+                  </div>
+                )}
+                {project.solution && (
+                  <div className="project-detail">
+                    <h4>Solution</h4>
+                    <p>{project.solution}</p>
+                  </div>
+                )}
+                {project.role && (
+                  <div className="project-detail">
+                    <h4>My role</h4>
+                    <p>{project.role}</p>
+                  </div>
+                )}
+                {project.summary && (
+                  <div className="project-detail">
+                    <h4>Overview</h4>
+                    <p>{project.summary}</p>
+                  </div>
+                )}
+                {project.tech && (
+                  <div className="project-detail">
+                    <h4>{project.name === "UniHub" ? "Planned stack" : "Stack"}</h4>
+                    <ul className="tag-list" aria-label="Technologies">
+                      {project.tech.map((technology) => (
+                        <li className="tag" key={technology}>{technology}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {project.highlight && <p className="project-highlight">{project.highlight}</p>}
+              </article>
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* View All Projects Link */}
-        <div className="mt-12 text-center">
-          <a
-            href="https://github.com/mohamedlaminkoroma"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-accent/90 text-background rounded-lg transition-all hover:gap-3 font-medium"
-          >
-            <Github size={20} />
-            View All Projects on GitHub
-          </a>
+      <section className="section section-tinted" id="more-work" aria-labelledby="more-work-title">
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow">Other work</p>
+            <h2 className="section-title" id="more-work-title">More Work</h2>
+          </div>
+          <div className="more-work-grid">
+            {otherProjects.map((project) => (
+              <article className="project-card compact-card" key={project.name}>
+                <div className="project-card-heading">
+                  <h3>{project.name}</h3>
+                  <span className="status-label">{project.status}</span>
+                </div>
+                <p>{project.description}</p>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   )
 }

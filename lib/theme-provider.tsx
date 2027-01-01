@@ -14,16 +14,16 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>("light")
-  const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme") as Theme | null
     const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
     const initialTheme = savedTheme || (prefersDark ? "dark" : "light")
 
+    // Restore the browser preference after hydration; localStorage is unavailable on the server.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(initialTheme)
     document.documentElement.classList.toggle("dark", initialTheme === "dark")
-    setMounted(true)
   }, [])
 
   const toggleTheme = () => {
